@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html >
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lance | Data Science Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />"
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/c4254e24a8.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<!-- Resume Button -->
+<a href="https://drive.google.com/file/d/1gQYaxav4MsUN8s06wHm1yRImYmclJD9x/view?usp=drive_link" target="_blank">
+    <i class="fas fa-file-pdf"></i> Resume
+</a>
+
+<!-- HEADER -->
+<header id="header">
+    <nav>
+        <h2 class="logo">Lance Colaso<span></span></h2>
+        <ul>
+            <li><a href="#header">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#Experience">Experience</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="hero">
+        <p class="typing"><span id="typing"></span></p>
+        <h1>Hi, I’m <span>Lance</span></h1>
+        <p class="hero-desc">
+            BSc Data Science student passionate about turning data into insights using Python, SQL, and visualization tools.
+        </p>
+        <a href="https://github.com/colaso-ai" class="btn">View Projects</a>
+    </div>
+</header>
+
+
+
+
+
+
+
+
+
+
+<!-- JS -->
+<script>
+const texts = [
+    "Aspiring Data Science",
+    "Python • SQL • Analytics • Excel",
+    "Machine Learning ",
+    "Looking for Internship"
+];
+
+let count = 0, index = 0;
+
+function typingEffect(){
+    if(count === texts.length) count = 0;
+    let current = texts[count];
+    document.getElementById("typing").textContent = current.slice(0, ++index);
+
+    if(index === current.length){
+        setTimeout(() => {
+            index = 0;
+            count++;
+        }, 1500);
+    }
+    setTimeout(typingEffect, 100);
+}
+typingEffect();
+</script>
+
+<script>
+const sections = document.querySelectorAll("section");
+const navLinks = document.querySelectorAll("nav ul li a");
+
+window.addEventListener("scroll", () => {
+    let current = "";
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        if(scrollY >= sectionTop - 200){
+            current = section.getAttribute("id");
+        }
+    });
+
+    navLinks.forEach(a => {
+        a.classList.remove("active");
+        if(a.getAttribute("href") === "#" + current){
+            a.classList.add("active");
+        }
+    });
+});
+</script>
+
+
+
+
+<!----- About---->
+
+<section id="about">
+    <h2 class="section-title">About Me</h2>
+
+    <div class="about-wrapper">
+
+        <!-- LEFT SIDE -->
+        <div class="about-left">
+            <h3>Introduction</h3>
+            <p>
+                I am Lance Colaso, a BSc Data Science student at Mumbai University with a passion for working with data and solving real-world problems. 
+                I use Python, SQL, Excel, and Power BI for data analysis and visualization. 
+                I also have basic knowledge of machine learning and enjoy building data-driven insights through academic projects. 
+                I am continuously improving my skills in data science and analytics.
+            </p>
+
+            <h3>What I Do</h3>
+            <p>
+                I analyze and work with data using Python, SQL, Excel, and Power BI to find useful insights and create visual reports. 
+                I also work on data cleaning, data visualization, and basic machine learning models as part of my academic projects.
+            </p>
+        </div>
+
+        <!-- RIGHT SIDE (CARDS) -->
+        <div class="about-right">
+
+            <div class="about-card">
+                <span class="card-number">01</span>
+                <i class="fa fa-circle" aria-hidden="true"></i>
+                <div>
+                    <h4>Data Extraction & Analysis</h4>
+                    <p>I extract, clean, and analyze data from different sources to identify patterns, trends, and meaningful insights
+                         that support better decision-making.</p>
+                </div>
+            </div>
+
+            <div class="about-card">
+                <span class="card-number">02</span>
+                <i class="fa fa-circle" aria-hidden="true"></i>
+                <div>
+                    <h4>Predictive Modeling</h4>
+                    <p>I build basic predictive models using machine learning techniques to analyze historical data
+                         and forecast future trends or outcomes.</p>
+                </div>
+            </div>
+
+            <div class="about-card">
+                <span class="card-number">03</span>
+                <i class="fa fa-circle" aria-hidden="true"></i>
+                <div>
+                    <h4>Data Visualization</h4>
+                    <p>I create clear and interactive visualizations using tools like Power BI, Excel, and Python
+                         to present data insights in an easy-to-understand format.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+
+
+<!--- Skills--->
+<section id="skills">
+    <p class="section-tag">TECHNICAL EXPERTISE</p>
+    <h2 class="section-title">Skills</h2>
+    <p class="section-sub">
+        Python, SQL, Excel, Power BI, and basic Machine Learning.
+        I also work with data cleaning, data analysis, data visualization, 
+        and predictive modeling to build data-driven insights.
+    </p>
+
+    <div class="skills-container">
+
+        <!-- LEFT: SKILL BARS -->
+        <div class="skills-box">
+            <h3><i class="fas fa-chart-bar"></i> Skill Proficiency</h3>
+
+            <div class="skill">
+                <p>Python <span>70%</span></p>
+                <div class="bar">
+                    <div class="progress" data-width="70"></div>
+                </div>
+            </div>
+
+            <div class="skill">
+                <p>SQL <span>75%</span></p>
+                <div class="bar">
+                    <div class="progress" data-width="75"></div>
+                </div>
+            </div>
+
+            <div class="skill">
+                <p>Machine Learning <span>60%</span></p>
+                <div class="bar">
+                    <div class="progress" data-width="60"></div>
+                </div>
+            </div>
+
+            <div class="skill">
+                <p>Power BI <span>80%</span></p>
+                <div class="bar">
+                    <div class="progress" data-width="80"></div>
+                </div>
+            </div>
+
+            <div class="skill">
+                <p>Excel <span>80%</span></p>
+                <div class="bar">
+                    <div class="progress" data-width="80"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT: STATS -->
+        <div class="stats-box">
+            <h3><i class="fas fa-bullseye"></i> Achievement Stats</h3>
+
+            <div class="stat-card">
+                <h2>75%</h2>
+                <p>ML Model Accuracy</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>10+</h2>
+                <p>Projects Completed</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>5+</h2>
+                <p>Technologies Mastered</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+     
+
+
+<!-- projects-->
+
+<section id="projects">
+    
+    <h2 class="project-title"> Projects</h2>
+
+    <div class="project-container">
+
+        <!-- PROJECT 1 -->
+        <div class="project-box">
+            <h3>Mumbai Real Estate Predictor</h3>
+
+            <p>
+                A regression model predicting housing prices based on locality 
+                and amenities.
+            </p>
+
+            <div class="tags">
+                <span>Python</span>
+                <span>ML</span>
+            </div>
+
+            <div class="project-links">
+                <a href="#" target="_blank" class="view-btn">
+                    View Project →
+                </a>
+
+                <a href="https://github.com/colaso-ai/Project.git" target="_blank" class="github-btn">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+            </div>
+        </div>
+
+        <!-- PROJECT 2 -->
+        <div class="project-box">
+            <h3>Customer Churn Analysis</h3>
+
+            <p>
+                Identifying high-risk customers for a telecom provider using classification.
+            </p>
+
+            <div class="tags">
+                <span>Python</span>
+                <span>HTML</span>
+            </div>
+
+            <div class="project-links">
+                <a href="#" target="_blank" class="view-btn">
+                    View Project →
+                </a>
+
+                <a href="https://github.com/colaso-ai/code-Surfer.git" target="_blank" class="github-btn">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+
+
+
+
+<!--Experience-->
+<section id="experience">
+
+    <h2 class="section-title">Experience</h2>
+
+    <div class="timeline">
+
+        <!-- ITEM 1 -->
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+
+            <div class="timeline-content">
+                <div class="exp-header">
+                    <h3>Academic Research </h3>
+                    <span><i class="fas fa-calendar"></i> 2025</span>
+                </div>
+
+                <p class="company">
+                    <i class="fas fa-university"></i> Customer Satisfaction towards online 
+platforms
+                </p>
+
+                <p class="desc">
+                    ● Analyzed survey data of 100 respondents using statistical methods 
+                    ● Applied hypothesis testing and data visualization techniques 
+                    ● Generated insights on customer behavior and satisfaction factors 
+                </p>
+
+                <p class="tech-title">TECHNOLOGIES USED</p>
+                <div class="tech">
+                    <span>Excel</span>
+                    <span>Python</span>
+                    <span>Hypothesis Testing</span>
+                    <span>Data Visualization</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ITEM 2 -->
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+
+            <div class="timeline-content">
+                <div class="exp-header">
+                    <h3>Academic Projects</h3>
+                    <span><i class="fas fa-calendar"></i> 2024–2025</span>
+                </div>
+
+                <p class="company">
+                    <i class="fas fa-university"></i>  Digital Literacy in Rural Areas (Uttan 
+Village Study)
+                </p>
+
+                <p class="desc">
+                    ● Conducted survey-based research on digital service usage in rural 
+                    areas 
+                    ● Analyzed data using charts and percentage methods 
+                    ● Identified gaps in cyber security awareness and digital adoption 
+                </p>
+
+                <p class="tech-title">TECHNOLOGIES USED</p>
+                <div class="tech">
+                    <span>Excel</span>
+                    <span>Python</span>
+                    <span>Data Visualization</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CENTERED OPPORTUNITY CARD -->
+    <div class="opportunity-wrapper">
+        <div class="opportunity-card">
+            <h2>Ready for New Opportunities</h2>
+
+            <p>
+                I am actively looking for internships and opportunities in data science where 
+                I can apply my skills, gain real-world experience, and contribute to meaningful projects while continuing to learn and grow.
+            </p>
+
+            <span class="status">
+                <span class="dot"></span> Available for new projects
+            </span>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+<!-- CONTACT -->
+<section id="contact">
+
+    <div class="contact-wrapper">
+
+        <!-- LEFT SIDE -->
+        <div class="contact-left">
+            <p class="contact-tag">CONTACT</p>
+            <h2>Let’s Work Together<span>.</span></h2>
+
+            <p class="contact-desc">
+                I am open to collaboration on data science projects, internships, and learning opportunities where
+                 I can contribute my skills and grow with others.
+            </p>
+
+            <!-- ICON CONTACT -->
+            <div class="contact-icons">
+
+                <a href="mailto:colasolance@gmail.com">
+                    <i class="fas fa-envelope"></i>
+                </a>
+
+                
+
+                <a href="https://github.com/colaso-ai" target="_blank">
+                    <i class="fab fa-github"></i>
+
+                </a>
+
+                <a href="https://linkedin.com/in/lance-colaso-440857320" target="_blank">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE (ONLY ONE FORM) -->
+        <div class="contact-right">
+            <form action="https://formspree.io/f/xeepbwqz" method="POST">
+
+                <input type="text" name="name" placeholder="Your Name" required>
+
+                <input type="email" name="email" placeholder="Your Email" required>
+
+                <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+
+                <button type="submit">Send Message</button>
+
+            </form>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<script>
+const reveals = document.querySelectorAll(".reveal");
+
+window.addEventListener("scroll", () => {
+    reveals.forEach(el => {
+        const windowHeight = window.innerHeight;
+        const elementTop = el.getBoundingClientRect().top;
+
+        if (elementTop < windowHeight - 100) {
+            el.classList.add("active");
+        }
+    });
+});
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- FOOTER -->
+<footer class="footer-sm">
+    <div class="footer-container">
+
+        <!-- BRAND -->
+        <div class="footer-col brand">
+            <h3 class="name-sm">Lance Colaso</h3>
+            <p class="tagline-sm">
+                Data Science & Data Analyst
+            </p>
+
+            <div class="socials-sm">
+                <a href="https://github.com/colaso-ai" target="_blank">
+                    <i class="fab fa-github"></i>
+                </a>
+
+                <a href="https://linkedin.com/in/lance-colaso-440857320" target="_blank">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+
+                <a href="mailto:colasolance@gmail.com">
+                    <i class="far fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- LINKS -->
+        <div class="footer-col">
+            <h4 class="title-sm">Quick Links</h4>
+            <ul class="list-sm">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- STATUS -->
+        <div class="footer-col">
+            <h4 class="title-sm">Status</h4>
+            <div class="status-sm">
+                <p>colasolance@gmail.com</p>
+                <p> +91 9076110017</p>
+                <span class="badge-sm">
+                    <span class="dot-sm"></span> Available for work
+                </span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- BOTTOM BAR -->
+    <div class="footer-bar">
+        <p>&copy; 2026 Lance Colaso</p>
+        <p>Built with <span class="heart">❤</span></p>
+    </div>
+</footer>
+
+
+
+
+
+<!----ds-animation-container-->
+<script>
+const contactBox = document.querySelector(".contact-right");
+
+window.addEventListener("scroll", () => {
+    const trigger = contactBox.getBoundingClientRect().top;
+    const screen = window.innerHeight;
+
+    if(trigger < screen - 100){
+        contactBox.style.animation = "slideFadeIn 1s ease forwards";
+    }
+});
+</script>
+
+
+
+<!-- loading animation-->
+
+<div id="loader">
+    <div class="loader-content">
+        <div class="spinner"></div>
+        <h2>Lance<span>.</span></h2>
+    </div>
+</div>
+
+<script>
+window.addEventListener("load", () => {
+    const loader = document.getElementById("loader");
+
+    setTimeout(() => {
+        loader.classList.add("hide");
+    }, 1200); // time of loader (you can change)
+});
+</script>
+
+<script>
+document.querySelectorAll(".progress").forEach(bar => {
+    let value = bar.getAttribute("data-width");
+    bar.style.width = value + "%";
+});
+</script>
+
+
+
+<!-- magnetic button effect-->
+<script>
+const buttons = document.querySelectorAll(".btn, .resume-btn");
+
+buttons.forEach(btn => {
+    btn.addEventListener("mousemove", (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+
+        btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px) scale(1.05)`;
+    });
+
+    btn.addEventListener("mouseleave", () => {
+        btn.style.transform = "translate(0,0) scale(1)";
+    });
+});
+</script>
+
+
+<!--scroll trigger animation-->
+<script>
+const elements = document.querySelectorAll(".reveal, .slide-left, .slide-right");
+
+window.addEventListener("scroll", () => {
+    const windowHeight = window.innerHeight;
+
+    elements.forEach(el => {
+        const elementTop = el.getBoundingClientRect().top;
+
+        if (elementTop < windowHeight - 100) {
+            el.classList.add("active");
+        }
+    });
+});
+</script>
+
+
+
+
+
+<!--mouse glow-->
+<div class="cursor-glow"></div>
+
+<script>
+const glow = document.querySelector(".cursor-glow");
+
+document.addEventListener("mousemove", (e) => {
+    glow.style.left = e.clientX + "px";
+    glow.style.top = e.clientY + "px";
+});
+</script>
+
+<!--floating side social bar-->
+<div class="social-bar">
+
+    <!-- Email -->
+    <a href="mailto:colasolance@gmail.com" data-text="Email">
+        <i class="fas fa-envelope"></i>
+    </a>
+
+    <!-- GitHub -->
+    <a href="https://github.com/colaso-ai" target="_blank" data-text="GitHub">
+        <i class="fab fa-github"></i>
+    </a>
+
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/in/lance-colaso-440857320" target="_blank" data-text="LinkedIn">
+        <i class="fab fa-linkedin-in"></i>
+    </a>
+
+</div>
+
+
+
+<!--magnetic cursor effect-->
+<script>
+const icons = document.querySelectorAll(".social-bar a");
+
+icons.forEach(icon => {
+    icon.addEventListener("mousemove", (e) => {
+        const rect = icon.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+
+        icon.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px) scale(1.1)`;
+    });
+
+    icon.addEventListener("mouseleave", () => {
+        icon.style.transform = "translate(0,0) scale(1)";
+    });
+});
+</script>
+
+<!--auto hide on scroll-->
+<script>
+let lastScroll = 0;
+const bar = document.querySelector(".social-bar");
+
+window.addEventListener("scroll", () => {
+    let currentScroll = window.pageYOffset;
+
+    if (currentScroll > lastScroll) {
+        bar.style.opacity = "0";
+        bar.style.transform = "translateX(-40px)";
+    } else {
+        bar.style.opacity = "1";
+        bar.style.transform = "translateX(0)";
+    }
+
+    lastScroll = currentScroll;
+});
+</script>
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
